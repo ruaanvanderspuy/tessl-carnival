@@ -17,10 +17,11 @@ export function carnivalLink(href: string): string | undefined {
   return `${url.origin}${url.pathname}`;
 }
 
-/** Prefilled posts that share a carnival's link on X and LinkedIn. */
+/** Prefilled posts that share a carnival's link on X, LinkedIn and Bluesky. */
 export function shareLinks(link: string) {
   return {
     x: `https://x.com/intent/post?${new URLSearchParams({ text: SHARE_TEXT, url: link })}`,
+    bluesky: `https://bsky.app/intent/compose?${new URLSearchParams({ text: `${SHARE_TEXT} ${link}` })}`,
     linkedIn: `https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url: link })}`,
   };
 }
