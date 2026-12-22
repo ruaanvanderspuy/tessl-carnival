@@ -60,7 +60,13 @@ export function createScoreBoard(storage: ScoreStorage, now: () => number = Date
     return top(gameId, 1)[0]?.score;
   }
 
-  return { record, best, top };
+  function average(gameId: string): number | undefined {
+    const scores = load().filter((entry) => entry.gameId === gameId);
+    if (scores.length === 0) return undefined;
+    return Math.round(scores.reduce((sum, entry) => sum + entry.score, 0) / scores.length);
+  }
+
+  return { record, best, top, average };
 }
 
 function browserStorage(): ScoreStorage {
@@ -78,3 +84,4 @@ const board = createScoreBoard(browserStorage());
 export const recordScore = board.record;
 export const bestScore = board.best;
 export const topScores = board.top;
+export const averageScore = board.average;
