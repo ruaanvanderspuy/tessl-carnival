@@ -8,3 +8,8 @@ export interface PrizeTier {
 export function prizeFor(score: number, tiers: readonly PrizeTier[]): PrizeTier | undefined {
   return [...tiers].sort((a, b) => b.minScore - a.minScore).find((tier) => score >= tier.minScore);
 }
+
+/** The cheapest prize a score has not earned yet, or undefined if it has them all. */
+export function nextPrize(score: number, tiers: readonly PrizeTier[]): PrizeTier | undefined {
+  return [...tiers].sort((a, b) => a.minScore - b.minScore).find((tier) => score < tier.minScore);
+}
